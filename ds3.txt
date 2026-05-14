@@ -1,0 +1,157 @@
+# Import + Load Dataset
+import pandas as pd
+import seaborn as sns
+
+# Load dataset
+df = sns.load_dataset('tips')
+
+print(df.head())
+
+
+
+# Summary Statistics Grouped by Categorical Variable
+# Summary statistics of total bill grouped by day
+
+grouped_stats = df.groupby(
+    'day',
+    observed=False
+)['total_bill'].agg(
+    ['mean', 'median', 'min', 'max', 'std']
+)
+
+print("Summary Statistics:\n")
+
+print(grouped_stats)
+
+
+
+
+# Convert categorical day into numeric values
+
+day_mapping = {
+    day: i for i, day in enumerate(df['day'].unique())
+}
+
+df['day_numeric'] = df['day'].map(day_mapping)
+
+print(df[['day', 'day_numeric']].head())
+
+
+
+
+# Iris Dataset Statistical Details
+iris = sns.load_dataset('iris')
+
+# Statistics for each species
+
+print("Iris-setosa\n")
+print(
+    iris[iris['species'] == 'setosa'].describe()
+)
+
+print("\nIris-versicolor\n")
+print(
+    iris[iris['species'] == 'versicolor'].describe()
+)
+
+print("\nIris-virginica\n")
+print(
+    iris[iris['species'] == 'virginica'].describe()
+)
+
+
+
+
+
+
+
+EXPLAIN:
+
+
+1. Imported Required Libraries
+- Imported pandas as pd for data handling and analysis.
+- Imported seaborn as sns for loading built-in datasets.
+
+2. Loaded Tips Dataset
+- Used sns.load_dataset('tips') to load the tips dataset.
+- Stored dataset in dataframe named df.
+
+3. Displayed First 5 Rows
+- Used df.head() to print first 5 rows of dataset.
+- Helps inspect dataset structure and values.
+
+4. Grouped Data by Day
+- Used groupby('day') to group dataset according to day column.
+- Separate groups created for:
+  Thur
+  Fri
+  Sat
+  Sun
+
+5. observed=False
+- Ensures all possible category values are included during grouping.
+
+6. Selected Numeric Column
+- Used ['total_bill'] to select total bill column for calculations.
+
+7. Calculated Summary Statistics
+- Used agg() to calculate:
+  mean   -> average value
+  median -> middle value
+  min    -> minimum value
+  max    -> maximum value
+  std    -> standard deviation
+
+8. Stored Results
+- Stored grouped statistics in variable named grouped_stats.
+
+9. Displayed Summary Statistics
+- Used print(grouped_stats) to display grouped statistical values.
+
+10. Created Mapping Dictionary
+- Used dictionary comprehension with enumerate().
+- Assigned numeric values to categorical day names.
+
+Example:
+  Thur -> 0
+  Fri  -> 1
+  Sat  -> 2
+  Sun  -> 3
+
+11. Converted Categorical Data to Numeric
+- Used map() function to convert day names into numbers.
+- Created new column named day_numeric.
+
+12. Displayed Converted Values
+- Printed day and day_numeric columns together.
+
+13. Loaded Iris Dataset
+- Used sns.load_dataset('iris') to load Iris flower dataset.
+- Stored dataset in dataframe named iris.
+
+14. Displayed Statistics for Iris-setosa
+- Filtered rows where species is setosa.
+- Used describe() to display statistics.
+
+15. Displayed Statistics for Iris-versicolor
+- Filtered rows where species is versicolor.
+- Used describe() to display statistics.
+
+16. Displayed Statistics for Iris-virginica
+- Filtered rows where species is virginica.
+- Used describe() to display statistics.
+
+17. Statistics Provided by describe()
+- count
+- mean
+- standard deviation
+- minimum value
+- maximum value
+- percentiles (25%, 50%, 75%)
+
+FINAL RESULT
+- Dataset grouped using categorical variable.
+- Statistical summary generated.
+- Categorical values converted into numeric form.
+- Species-wise statistics displayed for Iris dataset.
+- Useful for data analysis and machine learning preprocessing.

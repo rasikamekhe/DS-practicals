@@ -1,0 +1,122 @@
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder, MinMaxScaler
+
+# 1. Dataset Source
+url = "https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data"
+
+# 2. Column Names
+cols = ['Sepal_Length', 'Sepal_Width',
+        'Petal_Length', 'Petal_Width', 'Species']
+
+# 3. Load Dataset
+iris = pd.read_csv(url, names=cols)
+
+print("IRIS DATASET\n")
+
+# Dataset Information
+print("Dataset Shape:", iris.shape)
+
+print("\nFirst 5 Rows:\n")
+print(iris.head())
+
+# 4. Data Preprocessing
+
+# Missing Values
+print("\nMissing Values:\n")
+print(iris.isnull().sum())
+
+# Statistical Information
+print("\nDataset Statistics:\n")
+print(iris.describe())
+
+# Data Types
+print("\nData Types:\n")
+print(iris.dtypes)
+
+# Variable Description
+print("\nVariable Description:")
+print("Sepal_Length  -> Length of sepal")
+print("Sepal_Width   -> Width of sepal")
+print("Petal_Length  -> Length of petal")
+print("Petal_Width   -> Width of petal")
+print("Species       -> Type of flower")
+
+# 5. Data Normalization
+
+scaler = MinMaxScaler()
+
+numeric_cols = ['Sepal_Length', 'Sepal_Width',
+                'Petal_Length', 'Petal_Width']
+
+iris[numeric_cols] = scaler.fit_transform(iris[numeric_cols])
+
+# 6. Convert Categorical to Numerical
+
+encoder = LabelEncoder()
+
+iris['Species_Encoded'] = encoder.fit_transform(iris['Species'])
+
+# Final Output
+print("\nProcessed Dataset:\n")
+print(iris.head())
+
+
+
+
+
+EXPLAIN:
+
+1. Imported Required Libraries
+- Imported pandas as pd for dataset handling.
+- Imported LabelEncoder and MinMaxScaler from sklearn.preprocessing.
+
+2. Stored Dataset URL
+- Saved Iris dataset link in the variable named url.
+
+3. Defined Column Names
+- Created a list named cols containing:
+  Sepal_Length
+  Sepal_Width
+  Petal_Length
+  Petal_Width
+  Species
+
+4. Loaded Dataset
+- Used pd.read_csv() to load dataset into dataframe named iris.
+
+5. Displayed Dataset Information
+- Used iris.shape to display number of rows and columns.
+- Used iris.head() to display first 5 rows.
+
+6. Checked Missing Values
+- Used iris.isnull().sum() to count null/missing values in each column.
+
+7. Generated Statistical Summary
+- Used iris.describe() to display:
+  count
+  mean
+  minimum value
+  maximum value
+  standard deviation
+
+8. Checked Data Types
+- Used iris.dtypes to identify datatype of each column.
+
+9. Displayed Variable Description
+- Printed meaning of each feature such as:
+  Sepal_Length -> Length of sepal
+  Species -> Type of flower
+
+10. Performed Data Normalization
+- Created MinMaxScaler object.
+- Selected numeric columns.
+- Used fit_transform() to scale values between 0 and 1.
+
+11. Converted Categorical Data to Numerical
+- Created LabelEncoder object.
+- Used fit_transform() on Species column.
+- Converted flower names into numeric values.
+
+12. Displayed Final Processed Dataset
+- Used iris.head() to print processed dataset.
+- Final dataset contains normalized and encoded values.

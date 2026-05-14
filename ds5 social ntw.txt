@@ -1,0 +1,253 @@
+# Social_Network_Ads.csv dataset
+
+
+
+import pandas as pd
+
+# Load Dataset
+data = pd.read_csv("Social_Network_Ads.csv")
+
+print(data.head())
+print(data.info())
+
+
+
+# Data Preprocessing
+# Convert Gender into numeric
+data['Gender'] = data['Gender'].map({
+    'Male': 1,
+    'Female': 0
+})
+
+# Check Missing Values
+print(data.isnull().sum())
+
+
+
+
+# Feature Selection + Train Test Split
+from sklearn.model_selection import train_test_split
+
+# Input and Output
+X = data.drop(['User ID', 'Purchased'], axis=1)
+y = data['Purchased']
+
+# Split Dataset
+xtrain, xtest, ytrain, ytest = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=0
+)
+
+
+
+
+# Feature Scaling + Logistic Regression
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+# Feature Scaling
+sc = StandardScaler()
+
+xtrain = sc.fit_transform(xtrain)
+xtest = sc.transform(xtest)
+
+# Logistic Regression Model
+logreg = LogisticRegression()
+logreg.fit(xtrain, ytrain)
+
+# Predictions
+ytrain_pred = logreg.predict(xtrain)
+ytest_pred = logreg.predict(xtest)
+
+print("Train Accuracy:", logreg.score(xtrain, ytrain))
+print("Test Accuracy:", logreg.score(xtest, ytest))
+
+
+
+
+
+from sklearn.metrics import (
+    confusion_matrix,
+    accuracy_score,
+    precision_score,
+    recall_score
+)
+
+# Confusion Matrix
+cm = confusion_matrix(ytest, ytest_pred)
+print("Confusion Matrix:\n")
+print(cm)
+
+# Accuracy
+print("\nAccuracy:",
+      accuracy_score(ytest, ytest_pred))
+
+# Error Rate
+print("Error Rate:",
+      1 - accuracy_score(ytest, ytest_pred))
+
+# Precision
+print("Precision:",
+      precision_score(ytest, ytest_pred))
+
+# Recall
+print("Recall:",
+      recall_score(ytest, ytest_pred))
+
+# TP, TN, FP, FN
+TN, FP, FN, TP = cm.ravel()
+
+print("\nTrue Positive:", TP)
+print("True Negative:", TN)
+print("False Positive:", FP)
+print("False Negative:", FN)
+
+
+
+
+
+
+EXPLAIN:
+
+1. Imported Pandas Library
+2. Loaded Dataset
+- Used pd.read_csv() to load Social_Network_Ads.csv dataset.
+- Stored dataset in dataframe named data.
+
+3. Displayed First 5 Rows
+- Used data.head() to print first 5 rows of dataset.
+- Helps inspect dataset structure and values.
+
+4. Displayed Dataset Information
+- Used data.info() to display:
+  total rows
+  total columns
+  datatypes
+  non-null values
+
+5. Converted Gender into Numeric
+- Used map() function to convert:
+  Male   -> 1
+  Female -> 0
+- Machine learning models require numeric data.
+
+6. Checked Missing Values
+- Used data.isnull().sum() to count missing values in each column.
+
+7. Imported train_test_split from sklearn.model_selection
+- Used for dividing dataset into training and testing data.
+
+8. Selected Input Features
+- Used:
+  X = data.drop(['User ID', 'Purchased'], axis=1)
+- Removed User ID and Purchased columns.
+- Remaining columns used as input features.
+
+9. Selected Output Variable
+- Used:
+  y = data['Purchased']
+- Purchased column is target/output variable.
+
+10. Used train_test_split() to divide dataset.
+- 80% data used for training.
+- 20% data used for testing.
+- random_state=0 ensures same random split every time.
+
+11. Imported StandardScaler for feature scaling.
+
+12. Imported LogisticRegression model from sklearn.
+
+13. Created Scaling Object
+- Used:
+  sc = StandardScaler()
+
+14. Applied Feature Scaling on Training Data
+- Used fit_transform() on xtrain.
+- Standardized feature values.
+
+15. Applied Feature Scaling on Test Data
+- Used transform() on xtest.
+- Applied same scaling used on training data.
+
+16. Created Logistic Regression Model
+- Used:
+  logreg = LogisticRegression()
+- Created classification model.
+
+17. Trained Logistic Regression Model
+- Used:
+  logreg.fit(xtrain, ytrain)
+- Model learned patterns from training data.
+
+18. Predicted Training Output
+- Used:
+  ytrain_pred = logreg.predict(xtrain)
+- Predicted output for training dataset.
+
+19. Predicted Testing Output
+- Used:
+  ytest_pred = logreg.predict(xtest)
+- Predicted output for testing dataset.
+
+20. Calculated Train Accuracy
+- Used:
+  logreg.score(xtrain, ytrain)
+- Displays training accuracy.
+
+21. Calculated Test Accuracy
+- Used:
+  logreg.score(xtest, ytest)
+- Displays testing accuracy.
+
+22. Imported Evaluation Metrics
+- Imported:
+  confusion_matrix
+  accuracy_score
+  precision_score
+  recall_score
+
+23. Created Confusion Matrix
+- Used:
+  confusion_matrix(ytest, ytest_pred)
+- Compares actual and predicted values.
+
+24. Printed Confusion Matrix
+- Displayed confusion matrix values.
+
+25. Calculated Accuracy
+- Used accuracy_score().
+- Measures overall correct predictions.
+
+26. Calculated Error Rate
+- Used:
+  1 - accuracy_score()
+- Measures incorrect predictions.
+
+27. Calculated Precision
+- Used precision_score().
+- Measures correct positive predictions.
+
+28. Calculated Recall
+- Used recall_score().
+- Measures correctly identified actual positives.
+
+29. Extracted TN, FP, FN, TP
+- Used:
+  TN, FP, FN, TP = cm.ravel()
+- Extracted confusion matrix values individually.
+
+30. Printed TP, TN, FP, FN
+- Displayed:
+  True Positive
+  True Negative
+  False Positive
+  False Negative
+
+FINAL RESULT
+- Dataset preprocessed successfully.
+- Gender converted into numeric form.
+- Logistic Regression model trained and tested.
+- Predictions generated.
+- Confusion matrix and evaluation metrics calculated.
+- Model performance evaluated using accuracy, precision, recall, TP, TN, FP, and FN.

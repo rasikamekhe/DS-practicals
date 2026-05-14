@@ -1,0 +1,104 @@
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Titanic Dataset
+titanic = sns.load_dataset('titanic')
+
+# First 5 Rows
+print(titanic.head())
+
+
+
+
+# Box Plot
+plt.figure(figsize=(8,6))
+
+sns.boxplot(
+    x='sex',
+    y='age',
+    hue='survived',
+    data=titanic
+)
+plt.title(
+    "Box Plot of Age Distribution by Gender and Survival"
+)
+plt.xlabel("Gender")
+plt.ylabel("Age")
+plt.show()
+
+
+
+
+print("Observations:\n")
+
+print("1. Female passengers had a higher survival rate.")
+print("2. Most passengers were between 20 and 40 years of age.")
+print("3. There are some outliers in age distribution.")
+print("4. Male passengers had lower survival compared to females.")
+print("5. Children and younger females had better chances of survival.")
+
+
+
+
+EXPLAIN:
+
+1. Imported seaborn as sns
+- Used for statistical visualizations.
+
+2. Imported matplotlib.pyplot as plt
+- Used for plotting graphs.
+
+3. Loaded Titanic dataset using:
+   sns.load_dataset('titanic')
+
+4. Stored dataset in dataframe named titanic.
+
+5. Displayed first 5 rows using:
+   titanic.head()
+
+
+
+BOX PLOT
+
+1. Created figure using:
+   plt.figure(figsize=(8,6))
+- Set graph size.
+
+2. Created box plot using:
+   sns.boxplot()
+
+3. Used:
+   x='sex'
+- Displayed gender categories on X-axis.
+
+4. Used:
+   y='age'
+- Displayed passenger age on Y-axis.
+
+5. Used:
+   hue='survived'
+- Separated survived and non-survived passengers using different colors.
+
+6. Used:
+   data=titanic
+- Selected Titanic dataset for plotting.
+
+7. Box plot displayed:
+- median
+- quartiles
+- data spread
+- outliers
+
+8. Added title using:
+   plt.title()
+
+9. Added X-axis and Y-axis labels.
+
+10. Displayed box plot using:
+    plt.show()
+
+
+
+
+
+

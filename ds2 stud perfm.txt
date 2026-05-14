@@ -1,0 +1,168 @@
+# StudentsPerformance.csv dataset
+
+
+# Imports + Load Dataset
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("StudentsPerformance.csv")
+
+print(df.head())
+
+
+
+# Missing Values + Data Types
+print(df.isnull().sum())
+
+df['math score'] = df['math score'].fillna(
+    df['math score'].mean()
+)
+
+df['reading score'] = df['reading score'].fillna(
+    df['reading score'].median()
+)
+
+print(df.dtypes)
+
+
+
+# Boxplot + Outlier Removal
+plt.figure(figsize=(8,5))
+
+plt.boxplot(df['math score'])
+
+plt.title("Detection of Outliers using Boxplot")
+
+plt.show()
+
+Q1 = df['math score'].quantile(0.25)
+Q3 = df['math score'].quantile(0.75)
+
+IQR = Q3 - Q1
+
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+
+df_cleaned = df[
+    (df['math score'] >= lower) &
+    (df['math score'] <= upper)
+]
+
+print("Original Rows:", len(df))
+print("Rows After Removing Outliers:", len(df_cleaned))
+
+
+
+
+# Data Transformation + Final Output
+df_cleaned = df_cleaned.copy()
+
+df_cleaned['Log_Math'] = np.log10(df_cleaned['math score'])
+
+df_cleaned['Log_Math'].plot(
+    kind='hist',
+    title='Math Score after Log Transformation'
+)
+
+plt.xlabel("Log_Math")
+plt.ylabel("Frequency")
+
+plt.show()
+
+print("\nFinal Dataset:\n")
+print(df_cleaned.head())
+
+
+
+
+
+
+EXPLAIN: 
+1. Imported Required Libraries
+
+2. Loaded Dataset
+- Used pd.read_csv() to load StudentsPerformance.csv file.
+- Stored dataset in dataframe named df.
+
+3. Displayed First 5 Rows
+- Used df.head() to display first 5 rows of dataset.
+- Helps to inspect dataset structure and values.
+
+4. Checked Missing Values
+- Used df.isnull().sum() to count missing/null values in each column.
+
+5. Filled Missing Math Scores
+- Used fillna() with mean() to replace missing values in math score column.
+- Mean value is used because math score is numeric data.
+
+6. Filled Missing Reading Scores
+- Used fillna() with median() to replace missing values in reading score column.
+- Median is useful when data may contain outliers.
+
+7. Checked Data Types
+- Used df.dtypes to display datatype of each column.
+- Helps identify numeric and categorical variables.
+
+8. Created Figure for Plot
+- Used plt.figure(figsize=(8,5)) to create graph area.
+
+9. Created Boxplot
+- Used plt.boxplot() on math score column.
+- Boxplot helps detect outliers in data.
+
+10. Added Graph Title
+- Used plt.title() to add title to boxplot.
+
+11. Displayed Boxplot
+- Used plt.show() to display graph.
+
+12. Calculated First Quartile (Q1)
+- Used quantile(0.25) to find 25th percentile.
+
+13. Calculated Third Quartile (Q3)
+- Used quantile(0.75) to find 75th percentile.
+
+14. Calculated IQR
+- Used formula:
+  IQR = Q3 - Q1
+- IQR measures spread of middle 50% data.
+
+15. Calculated Lower Limit
+- Used:
+  lower = Q1 - 1.5 * IQR
+- Values below this are considered outliers.
+
+16. Calculated Upper Limit
+- Used:
+  upper = Q3 + 1.5 * IQR
+- Values above this are considered outliers.
+
+17. Removed Outliers
+- Kept only rows whose math scores lie between lower and upper limits.
+- Stored cleaned data in df_cleaned dataframe.
+
+18. Displayed Number of Rows
+- Used len(df) for original rows.
+- Used len(df_cleaned) for rows after outlier removal.
+
+19. Created Copy of Cleaned Dataset
+- Used copy() to safely modify cleaned dataframe.
+
+20. Applied Log Transformation
+- Used np.log10() on math score column.
+- Created new column named Log_Math.
+- Log transformation reduces skewness and large value effects.
+
+21. Created Histogram
+- Used plot(kind='hist') to display histogram of transformed values.
+
+22. Added Axis Labels
+- Used xlabel() for X-axis label.
+- Used ylabel() for Y-axis label.
+
+23. Displayed Histogram
+- Used plt.show() to display histogram graph.
+
+24. Displayed Final Dataset
+- Used df_cleaned.head() to print first 5 rows of processed dataset.

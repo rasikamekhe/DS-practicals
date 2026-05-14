@@ -1,0 +1,298 @@
+# Create Documents + Word Count
+import pandas as pd
+import math
+
+documentA = 'Jupiter is the largest Planet'
+documentB = 'Mars is the fourth planet from the Sun'
+
+bagOfWordsA = documentA.split(' ')
+bagOfWordsB = documentB.split(' ')
+
+uniqueWords = set(bagOfWordsA).union(set(bagOfWordsB))
+
+# Word Count
+numOfWordsA = dict.fromkeys(uniqueWords, 0)
+for word in bagOfWordsA:
+    numOfWordsA[word] += 1
+
+numOfWordsB = dict.fromkeys(uniqueWords, 0)
+for word in bagOfWordsB:
+    numOfWordsB[word] += 1
+
+print(numOfWordsA)
+print(numOfWordsB)
+
+
+
+# TF Calculation
+def computeTF(wordDict, bagOfWords):
+    tfDict = {}
+    bagCount = len(bagOfWords)
+    for word, count in wordDict.items():
+        tfDict[word] = count / float(bagCount)
+    return tfDict
+
+tfA = computeTF(numOfWordsA, bagOfWordsA)
+tfB = computeTF(numOfWordsB, bagOfWordsB)
+
+print("TF for Document A:\n")
+print(tfA)
+print("\nTF for Document B:\n")
+print(tfB)
+
+
+
+# IDF Calculation
+def computeIDF(documents):
+    N = len(documents)
+    idfDict = dict.fromkeys(documents[0].keys(), 0)
+    for document in documents:
+        for word, val in document.items():
+            if val > 0:
+                idfDict[word] += 1
+    for word, val in idfDict.items():
+        idfDict[word] = math.log(N / float(val))
+    return idfDict
+
+idfs = computeIDF([numOfWordsA, numOfWordsB])
+
+print("IDF:\n")
+print(idfs)
+
+
+
+# TF-IDF Matrix
+def computeTFIDF(tfBagOfWords, idfs):
+    tfidf = {}
+    for word, val in tfBagOfWords.items():
+        tfidf[word] = val * idfs[word]
+    return tfidf
+
+tfidfA = computeTFIDF(tfA, idfs)
+tfidfB = computeTFIDF(tfB, idfs)
+
+# Create DataFrame
+df = pd.DataFrame([tfidfA, tfidfB])
+print("TF-IDF Matrix:\n")
+print(df)
+
+
+
+
+EXPLAIN:
+
+IMPORTING LIBRARIES
+
+1. Imported pandas as pd
+- Used for creating and displaying TF-IDF matrix in table format.
+
+2. Imported math library
+- Used for logarithm calculations in IDF computation.
+
+
+
+CREATE DOCUMENTS
+
+1. Created sample text documents:
+   documentA
+   documentB
+
+2. Stored text sentences related to planets.
+
+
+
+WORD TOKENIZATION
+
+1. Used split(' ') on documentA and documentB.
+- Split sentences into individual words.
+
+2. Stored tokenized words in:
+   bagOfWordsA
+   bagOfWordsB
+
+
+
+CREATE UNIQUE WORD SET
+
+1. Used:
+   set(bagOfWordsA).union(set(bagOfWordsB))
+
+2. Combined all unique words from both documents.
+
+3. Removed duplicate words automatically.
+
+4. Stored unique words in variable uniqueWords.
+
+
+
+WORD COUNT FOR DOCUMENT A
+
+1. Used:
+   dict.fromkeys(uniqueWords, 0)
+
+2. Created dictionary with:
+   unique words as keys
+   initial count as 0
+
+3. Used loop:
+   for word in bagOfWordsA
+
+4. Increased count of every word using:
+   numOfWordsA[word] += 1
+
+5. Stored word frequencies for Document A.
+
+
+
+WORD COUNT FOR DOCUMENT B
+
+1. Created dictionary for Document B.
+
+2. Used loop:
+   for word in bagOfWordsB
+
+3. Counted frequency of each word in Document B.
+
+4. Stored frequencies in numOfWordsB.
+
+
+
+DISPLAYED WORD COUNTS
+
+1. Printed:
+   numOfWordsA
+   numOfWordsB
+
+2. Displayed frequency of all words in both documents.
+
+
+
+TF (TERM FREQUENCY) CALCULATION
+
+1. Created function:
+   computeTF(wordDict, bagOfWords)
+
+2. Created empty dictionary:
+   tfDict
+
+3. Calculated total words using:
+   len(bagOfWords)
+
+4. Used loop:
+   for word, count in wordDict.items()
+
+5. Applied TF formula:
+   TF = word count / total words
+
+6. Stored TF values in tfDict.
+
+7. Returned TF dictionary.
+
+
+
+COMPUTED TF VALUES
+
+1. Used:
+   tfA = computeTF(numOfWordsA, bagOfWordsA)
+
+2. Used:
+   tfB = computeTF(numOfWordsB, bagOfWordsB)
+
+3. Calculated TF values for both documents.
+
+4. Printed TF values.
+
+
+
+IDF (INVERSE DOCUMENT FREQUENCY) CALCULATION
+
+1. Created function:
+   computeIDF(documents)
+
+2. Calculated total number of documents:
+   N = len(documents)
+
+3. Created IDF dictionary using:
+   dict.fromkeys()
+
+4. Used nested loops:
+   for document in documents
+   for word, val in document.items()
+
+5. Checked:
+   if val > 0
+
+6. Counted how many documents contain each word.
+
+7. Applied IDF formula:
+   IDF = log(total documents / documents containing word)
+
+8. Common words get low IDF.
+9. Rare words get high IDF.
+
+10. Returned IDF dictionary.
+
+
+
+COMPUTED IDF VALUES
+
+1. Used:
+   idfs = computeIDF([numOfWordsA, numOfWordsB])
+
+2. Calculated IDF values for all words.
+
+3. Printed IDF values.
+
+
+
+TF-IDF CALCULATION
+
+1. Created function:
+   computeTFIDF(tfBagOfWords, idfs)
+
+2. Created empty dictionary:
+   tfidf
+
+3. Used loop:
+   for word, val in tfBagOfWords.items()
+
+4. Applied TF-IDF formula:
+   TF-IDF = TF × IDF
+
+5. Stored TF-IDF values in dictionary.
+
+6. Returned TF-IDF dictionary.
+
+
+
+COMPUTED TF-IDF VALUES
+
+1. Used:
+   tfidfA = computeTFIDF(tfA, idfs)
+
+2. Used:
+   tfidfB = computeTFIDF(tfB, idfs)
+
+3. Calculated TF-IDF scores for both documents.
+
+
+
+CREATED TF-IDF MATRIX
+
+1. Used:
+   pd.DataFrame([tfidfA, tfidfB])
+
+2. Created table of TF-IDF values.
+
+3. Rows represent documents.
+4. Columns represent words.
+5. Values represent TF-IDF scores.
+
+
+
+DISPLAYED TF-IDF MATRIX
+
+1. Printed dataframe using:
+   print(df)
+
+2. Displayed final TF-IDF matrix.

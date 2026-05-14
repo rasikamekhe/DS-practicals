@@ -1,0 +1,233 @@
+# Boston Housing Dataset
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Load Dataset using URL
+df = pd.read_csv(
+    "https://raw.githubusercontent.com/selva86/datasets/master/BostonHousing.csv"
+)
+
+# Convert Column Names to Uppercase
+df.columns = df.columns.str.upper()
+
+# First 5 Rows
+print(df.head())
+
+# Shape of Dataset
+print("\nShape:", df.shape)
+
+# Missing Values
+print("\nMissing Values:\n")
+print(df.isnull().sum())
+
+# Fill Missing Values
+df = df.fillna(df.mean())
+
+
+
+
+# Feature Selection + Train Test Split
+# Input Variables
+X = df.drop('MEDV', axis=1)
+
+# Output Variable
+y = df['MEDV']
+
+# Split Dataset
+xtrain, xtest, ytrain, ytest = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=0
+)
+
+
+
+
+# Train Linear Regression Model
+# Create Model
+model = LinearRegression()
+
+# Train Model
+model.fit(xtrain, ytrain)
+
+# Predictions
+ytrain_pred = model.predict(xtrain)
+ytest_pred = model.predict(xtest)
+
+
+
+
+# Performance Evaluation
+# Mean Squared Error
+mse_train = mean_squared_error(
+    ytrain,
+    ytrain_pred
+)
+mse_test = mean_squared_error(
+    ytest,
+    ytest_pred
+)
+
+# R2 Score
+r2 = r2_score(ytest, ytest_pred)
+
+print("Train MSE:", mse_train)
+print("Test MSE:", mse_test)
+print("R2 Score:", r2)
+
+
+
+
+# Scatter Plot
+plt.scatter(
+    ytrain,
+    ytrain_pred,
+    color='blue',
+    label='Training Data'
+)
+plt.scatter(
+    ytest,
+    ytest_pred,
+    color='green',
+    label='Test Data'
+)
+
+plt.xlabel("True Values")
+plt.ylabel("Predicted Values")
+plt.title("True vs Predicted Values")
+plt.legend()
+plt.show()
+
+
+
+
+EXPLAIN:
+
+STEP-BY-STEP EXPLANATION OF BOSTON HOUSING LINEAR REGRESSION CODE
+
+1. Imported Required Libraries
+- Imported pandas as pd for loading and handling dataset tables.
+- Imported matplotlib.pyplot as plt for plotting graphs.
+- Imported train_test_split for splitting dataset.
+- Imported LinearRegression model.
+- Imported mean_squared_error and r2_score for model evaluation.
+
+2. Loaded Dataset
+- Used pd.read_csv() to load Boston Housing dataset from URL.
+- Stored dataset in dataframe named df.
+
+3. Converted Column Names to Uppercase
+- Used:
+  df.columns = df.columns.str.upper()
+
+4. Displayed First 5 Rows
+- Used df.head() to print first 5 rows of dataset.
+- Helps inspect dataset structure and values.
+
+5. Displayed Dataset Shape
+- Used df.shape to display:
+  total rows
+  total columns
+- Dataset contains:
+  506 rows
+  14 columns
+
+6. Checked Missing Values
+- Used df.isnull().sum() to count missing/null values in each column.
+
+7. Filled Missing Values
+- Used:
+  df = df.fillna(df.mean())
+- Replaced missing numeric values with column mean.
+
+8. Selected Input Features
+- Used:
+  X = df.drop('MEDV', axis=1)
+- Removed MEDV column from inputs.
+- Remaining columns used as input features.
+
+9. Selected Output Variable
+- Used:
+  y = df['MEDV']
+- MEDV contains house prices to be predicted.
+
+10. Split Dataset
+- Used train_test_split() to divide dataset.
+- 80% data used for training.
+- 20% data used for testing.
+- random_state=0 ensures same random split every time.
+
+11. Created Linear Regression Model
+- Used:
+  model = LinearRegression()
+- Created linear regression object.
+
+12. Trained Model
+- Used:
+  model.fit(xtrain, ytrain)
+- Model learned relationship between house features and prices.
+
+13. Predicted Training Data
+- Used:
+  ytrain_pred = model.predict(xtrain)
+- Predicted prices for training dataset.
+
+14. Predicted Testing Data
+- Used:
+  ytest_pred = model.predict(xtest)
+- Predicted prices for testing dataset.
+
+15. Calculated Training MSE
+- Used mean_squared_error() for training predictions.
+- Measures training prediction error.
+
+16. Calculated Testing MSE
+- Used mean_squared_error() for testing predictions.
+- Measures testing prediction error.
+
+17. Calculated R2 Score
+- Used r2_score() to evaluate model accuracy.
+- Higher R2 score means better prediction performance.
+
+18. Displayed Evaluation Results
+- Printed:
+  Train MSE
+  Test MSE
+  R2 Score
+
+19. Created Scatter Plot for Training Data
+- Used plt.scatter() with blue color.
+- Plotted actual vs predicted training values.
+
+20. Created Scatter Plot for Testing Data
+- Used plt.scatter() with green color.
+- Plotted actual vs predicted testing values.
+
+21. Added Axis Labels
+- Used xlabel() for X-axis label.
+- Used ylabel() for Y-axis label.
+
+22. Added Graph Title
+- Used plt.title() to add graph title.
+
+23. Added Legend
+- Used plt.legend() to identify:
+  Training Data
+  Test Data
+
+24. Displayed Graph
+- Used plt.show() to display scatter plot.
+
+FINAL RESULT
+- Boston Housing dataset loaded successfully.
+- Missing values handled.
+- Linear Regression model trained and tested.
+- House prices predicted.
+- Model performance evaluated using MSE and R2 score.
+- Scatter plot created for visualization of true vs predicted values.

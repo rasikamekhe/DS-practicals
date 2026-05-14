@@ -1,0 +1,178 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Iris Dataset
+df = sns.load_dataset('iris')
+
+# First 5 Rows
+print(df.head())
+
+print(df.info())
+
+
+
+print("Features and Data Types:\n")
+print(df.dtypes)
+
+
+
+# Histograms for Feature Distribution
+df.hist(figsize=(10,8))
+plt.show()
+
+
+
+# Combined Boxplot
+plt.figure(figsize=(10,6))
+sns.boxplot(data=df)
+plt.show()
+
+
+
+
+# Individual Boxplots
+# Select Numerical Columns
+cols = df.columns[:-1]
+plt.figure(figsize=(12,4))
+
+for i, col in enumerate(cols, 1):
+    plt.subplot(1, len(cols), i)
+    sns.boxplot(y=df[col])
+    plt.title(col)
+
+plt.tight_layout()
+plt.show()
+
+
+
+
+print("Observations:\n")
+
+print("1. Iris dataset contains 4 numeric features and 1 categorical feature.")
+print("2. Histograms show the distribution of each feature.")
+print("3. Sepal width contains some outliers.")
+print("4. Petal length and petal width show wider variation.")
+print("5. Boxplots help identify spread and outliers in the dataset.")
+
+
+
+
+EXPLAIN:
+
+1. Imported pandas as pd
+- Used for dataframe handling and dataset operations.
+
+2. Imported seaborn as sns
+- Used for statistical visualizations and plots.
+
+3. Imported matplotlib.pyplot as plt
+- Used for plotting and displaying graphs.
+
+
+
+LOAD IRIS DATASET
+
+1. Loaded Iris dataset using:
+   sns.load_dataset('iris')
+
+2. Stored dataset in dataframe named df.
+
+3. Displayed first 5 rows using:
+   df.head()
+
+4. Displayed dataset information using:
+   df.info()
+
+5. Information included:
+- total rows
+- total columns
+- datatypes
+- non-null values
+
+
+
+FEATURES AND DATA TYPES
+
+1. Printed heading:
+   "Features and Data Types"
+
+2. Used:
+   df.dtypes
+
+3. Displayed datatype of every feature.
+
+4. Iris dataset contains:
+- 4 numeric features
+- 1 categorical feature
+
+
+
+HISTOGRAMS FOR FEATURE DISTRIBUTION
+
+1. Used:
+   df.hist(figsize=(10,8))
+
+2. Created histogram for every numeric feature.
+
+3. Histograms displayed:
+- distribution
+- frequency
+- spread of data
+
+4. Used:
+   figsize=(10,8)
+- Set graph size.
+
+5. Displayed histograms using:
+   plt.show()
+
+
+
+COMBINED BOXPLOT
+
+1. Created figure using:
+   plt.figure(figsize=(10,6))
+
+2. Created combined boxplot using:
+   sns.boxplot(data=df)
+
+3. Boxplot displayed:
+- median
+- quartiles
+- spread of data
+- outliers
+
+4. Displayed boxplot using:
+   plt.show()
+
+
+
+INDIVIDUAL BOXPLOTS
+
+1. Selected numeric columns using:
+   df.columns[:-1]
+
+2. Excluded species column because it is categorical.
+
+3. Created figure using:
+   plt.figure(figsize=(12,4))
+
+4. Used loop:
+   for i, col in enumerate(cols, 1)
+
+5. Created subplot for each feature using:
+   plt.subplot()
+
+6. Created separate boxplot for every feature using:
+   sns.boxplot(y=df[col])
+
+7. Added feature name as title using:
+   plt.title(col)
+
+8. Used:
+   plt.tight_layout()
+- Prevented overlapping of plots.
+
+9. Displayed all boxplots using:
+   plt.show()

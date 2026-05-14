@@ -1,0 +1,190 @@
+import sqlite3
+
+# Create Database
+conn = sqlite3.connect("my_database.db")
+print("Database created successfully")
+
+
+
+
+# Create Cursor
+cursor = conn.cursor()
+
+# Create Table
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS student (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    age INTEGER
+)
+""")
+print("Table created successfully")
+
+
+
+
+# Insert Records
+cursor.execute(
+    "INSERT INTO student VALUES (1, 'John', 20)"
+)
+cursor.execute(
+    "INSERT INTO student VALUES (2, 'Alice', 21)"
+)
+cursor.execute(
+    "INSERT INTO student VALUES (3, 'Bob', 22)"
+)
+
+# Save Changes
+conn.commit()
+print("Data inserted successfully")
+
+
+
+
+# Select Query
+cursor.execute("SELECT * FROM student")
+rows = cursor.fetchall()
+
+print("Student Table:\n")
+for row in rows:
+    print(row)
+
+
+
+
+conn.close()
+print("Connection closed")
+
+
+
+EXPLAIN:
+
+1. Imported sqlite3 library.
+- Used for database creation and SQL operations in Python.
+
+
+
+CREATE DATABASE
+
+1. Used:
+   sqlite3.connect("my_database.db")
+
+2. Created database file named:
+   my_database.db
+
+3. If database does not exist, SQLite creates it automatically.
+
+4. Stored database connection object in variable conn.
+
+5. Printed confirmation message:
+   "Database created successfully"
+
+
+
+CREATE CURSOR
+
+1. Used:
+   cursor = conn.cursor()
+
+2. Created cursor object.
+
+3. Cursor is used to execute SQL queries and interact with database.
+
+
+
+CREATE TABLE
+
+1. Used:
+   cursor.execute()
+
+2. Executed SQL query:
+   CREATE TABLE student
+
+3. Created table named:
+   student
+
+4. Added columns:
+   id
+   name
+   age
+
+5. Used:
+   INTEGER PRIMARY KEY
+- Ensured unique student IDs.
+
+6. Used:
+   TEXT
+- Stored student names.
+
+7. Printed confirmation message:
+   "Table created successfully"
+
+
+
+INSERT RECORDS
+
+1. Used:
+   INSERT INTO student VALUES()
+
+2. Inserted first record:
+   (1, 'John', 20)
+
+3. Inserted second record:
+   (2, 'Alice', 21)
+
+4. Inserted third record:
+   (3, 'Bob', 22)
+
+5. Added records into student table.
+
+
+
+SAVE CHANGES
+
+1. Used:
+   conn.commit()
+
+2. Saved inserted records permanently into database.
+
+3. Printed confirmation message:
+   "Data inserted successfully"
+
+
+
+SELECT QUERY
+
+1. Used:
+   SELECT * FROM student
+
+2. Retrieved all records from student table.
+
+3. Used:
+   cursor.fetchall()
+
+4. Stored all rows in variable rows.
+
+
+
+DISPLAY RECORDS
+
+1. Printed heading:
+   "Student Table"
+
+2. Used loop:
+   for row in rows
+
+3. Printed each row from database table.
+
+
+
+CLOSE CONNECTION
+
+1. Used:
+   conn.close()
+
+2. Closed database connection properly.
+
+3. Released database resources.
+
+4. Printed confirmation message:
+   "Connection closed"

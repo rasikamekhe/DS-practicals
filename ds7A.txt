@@ -1,0 +1,216 @@
+import nltk
+import re
+
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('averaged_perceptron_tagger_eng')
+
+
+
+# Tokenization
+from nltk.tokenize import sent_tokenize, word_tokenize
+
+text = """ Tokenization is the first step in text analytics.
+The process of breaking down text into smaller chunks is called Tokenization. """
+
+# Sentence Tokenization
+sent_tokens = sent_tokenize(text)
+print("Sentence Tokenization:\n")
+print(sent_tokens)
+
+# Word Tokenization
+word_tokens = word_tokenize(text)
+print("\nWord Tokenization:\n")
+print(word_tokens)
+
+
+
+# Stopwords Removal
+from nltk.corpus import stopwords
+
+stop_words = set(stopwords.words('english'))
+
+text2 = "How to remove stop words with NLTK library in Python"
+text2 = re.sub(r'[^a-zA-Z]', ' ', text2)
+
+tokens = word_tokenize(text2.lower())
+
+filtered_text = []
+
+for word in tokens:
+    if word not in stop_words:
+        filtered_text.append(word)
+
+print("Filtered Tokens:\n")
+print(filtered_text)
+
+
+
+# Stemming
+from nltk.stem import PorterStemmer
+
+ps = PorterStemmer()
+words = ["wait", "waiting", "waited", "waits"]
+
+print("Stemming:\n")
+for word in words:
+    print(word, "->", ps.stem(word))
+
+
+
+# Lemmatization
+from nltk.stem import WordNetLemmatizer
+
+lemmatizer = WordNetLemmatizer()
+
+text3 = "studies studying cries cry"
+tokens = word_tokenize(text3)
+
+print("Lemmatization:\n")
+for word in tokens:
+    print(word, "->", lemmatizer.lemmatize(word))
+
+
+
+# POS Tagging
+text4 = "The pink sweater fit her perfectly"
+
+words = word_tokenize(text4)
+
+print("POS Tagging:\n")
+for word in words:
+    print(nltk.pos_tag([word]))
+
+
+
+
+EXPLAIN:
+
+1. Imported nltk library
+- Used for Natural Language Processing operations.
+
+2. Imported re library
+- Used for text cleaning using regular expressions.
+
+
+
+DOWNLOADING NLTK PACKAGES
+
+1. Downloaded punkt
+- Used for sentence and word tokenization.
+
+2. Downloaded stopwords
+- Used for removing common English words.
+
+3. Downloaded wordnet
+- Used for lemmatization.
+
+4. Downloaded averaged_perceptron_tagger
+- Used for POS tagging.
+
+5. Downloaded averaged_perceptron_tagger_eng
+- Used for English grammar tagging.
+
+
+
+TOKENIZATION
+
+1. Imported sent_tokenize and word_tokenize.
+
+2. Created sample paragraph in variable text.
+
+3. Sentence Tokenization
+- Used sent_tokenize(text).
+- Split paragraph into separate sentences.
+
+4. Word Tokenization
+- Used word_tokenize(text).
+- Split paragraph into individual words.
+
+5. Displayed sentence tokens and word tokens.
+
+
+
+STOPWORDS REMOVAL
+
+1. Imported stopwords from nltk.corpus.
+
+2. Created stopword set using:
+   stopwords.words('english')
+
+3. Stored input sentence in text2.
+
+4. Used re.sub() to remove special characters.
+
+5. Converted text into lowercase tokens.
+
+6. Created empty list filtered_text.
+
+7. Checked every token using loop.
+
+8. Added only non-stopwords into filtered_text.
+
+9. Displayed filtered tokens after stopword removal.
+
+
+
+STEMMING
+
+1. Imported PorterStemmer.
+
+2. Created stemmer object:
+   ps = PorterStemmer()
+
+3. Created list of words:
+   wait
+   waiting
+   waited
+   waits
+
+4. Used ps.stem(word) to convert words into root/stem form.
+
+Examples:
+   waiting -> wait
+   waited  -> wait
+
+
+
+LEMMATIZATION
+
+1. Imported WordNetLemmatizer.
+
+2. Created lemmatizer object.
+
+3. Stored sample words in text3.
+
+4. Tokenized text using word_tokenize().
+
+5. Used lemmatizer.lemmatize(word).
+
+6. Converted words into meaningful dictionary base forms.
+
+Examples:
+   studies -> study
+   cries   -> cry
+
+
+
+POS TAGGING
+
+1. Created sample sentence in text4.
+
+2. Tokenized sentence into words.
+
+3. Used nltk.pos_tag().
+
+4. Identified grammatical role of each word.
+
+Examples:
+   noun
+   verb
+   adjective
+   determiner
+
+5. Displayed POS tagged words.
